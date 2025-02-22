@@ -1,8 +1,6 @@
-# Plotting Genome Coverage Checker results
-
 Genome Coverage Checker results can be plotted using the ```plot_coverage.py``` script. There are a couple of different options for running this, but you must have run coverage checker *without* the ```skip_coverage``` option. 
 
-You can choose to run the plotting script in a sample-centric or a taxon-centric way. With the example data as run above, this would look like this:
+You can choose to run the plotting script in a sample-centric or a taxon-centric way. With the example data as run in the Usage example, this would look like this:
 
 ## Taxon-centric
 
