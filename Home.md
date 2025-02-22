@@ -2,6 +2,12 @@
   <img src="https://github.com/user-attachments/assets/5e06da2b-70d1-4851-9082-85f7569564bf" alt="image" width="300" />
 </p>
 
+
+***
+
+
+## Contents
+
 * [Introduction/purpose](#Genome-Coverage-Checker-Introduction/purpose)
 * [Installation of Genome Coverage Checker](#Installation-of-Genome-Coverage-Checker)
 * [Usage of Genome Coverage Checker](#Usage-of-Genome-Coverage-Checker)
@@ -73,6 +79,17 @@ coverage_pipeline.py \
             --read_lim 100
 ```
 Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run. The main output from this is in the example_data folder.
+
+Some of the files created take up quite a lot of space. If you're happy with the output, go ahead and zip up/remove the intermediates that we won't need for plotting:
+```
+tar -czvf hmp_coverage_checker/QUAST.tar.gz hmp_coverage_checker/QUAST
+tar -czvf hmp_coverage_checker/reads_mapped.tar.gz hmp_coverage_checker/reads_mapped
+tar -czvf hmp_coverage_checker/bowtie2_mapped.tar.gz hmp_coverage_checker/bowtie2_mapped
+rm -r hmp_coverage_checker/reads_mapped
+rm -r hmp_coverage_checker/bowtie2_mapped
+rm -r hmp_coverage_checker/QUAST
+rm hmp_coverage_checker/assembl*
+```
 
 ### The key steps here are:
 
@@ -306,3 +323,4 @@ Files created:
 - ```--project_folder``` - The folder containing the coverage checker output. It is expected that this contains coverage_checker_output.tsv and the coverage folder at a minimum.
 - ```--dpi``` - The dpi to save the figures with. Note that this may need to be reduced if plotting a large number of taxa or samples.
 - ```--granularity``` - Used as the interval for plotting coverage. Default is 1000. Decreasing this will slow down plotting time but increase accuracy, and increasing it will speed it up and decrease accuracy.
+***
