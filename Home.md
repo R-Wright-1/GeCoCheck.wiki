@@ -9,10 +9,10 @@
 ## Contents
 
 * [Introduction/purpose](#Genome-Coverage-Checker-Introduction/purpose)
-* [Installation of Genome Coverage Checker](#Installation-of-Genome-Coverage-Checker)
-* [Usage of Genome Coverage Checker](#Usage-of-Genome-Coverage-Checker)
-* [Output from Genome Coverage Checker](#Output-from-genome-coverage-checker)
-* [Plotting Genome Coverage Checker results](#Plotting-Genome-Coverage-Checker-results)
+* [Installation of Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Installation)
+* [Usage of Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Usage-of-Genome-Coverage-Checker)
+* [Output from Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Output-from-Genome-Coverage-Checker)
+* [Plotting Genome Coverage Checker results](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Plotting-Genome-Coverage-Checker-results)
 
 # Genome Coverage Checker Introduction/purpose
 
