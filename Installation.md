@@ -1,5 +1,3 @@
-# Installation of Genome Coverage Checker
-
 We have not yet packaged up all of the other programs needed.
 
 First, create a new environment:
