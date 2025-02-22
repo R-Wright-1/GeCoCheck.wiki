@@ -111,7 +111,6 @@ rm hmp_coverage_checker/assembl*
 ### All options:
 
 - ```--processors``` - the number of processors to use for running coverage checker
-- ```--sample_dir``` - directory containing fastq and kraken files. If this is set, it will overwrite any options set for fastq_dir, kraken_kreport_dir, kraken_outraw_dir, output_dir
 - ```--fastq_dir``` - directory containing fastq files
 - ```--kraken_kreport_dir``` - directory containing kraken2 kreport files
 - ```--kraken_outraw_dir``` - directory containing kraken2 outraw files
@@ -130,7 +129,6 @@ rm hmp_coverage_checker/assembl*
 - ```--skip_bowtie2``` - Whether to skip bowtie2 mapping. Default is to run bowtie2, but bowtie2 can be difficult to install on a mac so add this flag if you don't want to install bowtie2
 - ```--skip_coverage``` - Whether to skip getting coverage for all reads across the genomes. This can take a little while, so you can skip it if you don't think that this output is useful to you
 - ```--skip_cleanup``` - If you want to skip the cleanup. This will keep the intermediate files containing some of the commands run, e.g. for making bowtie2 databases. They may be helpful if you're trying to troubleshoot issues
-- ```--sample_name``` - The sample name if running with a single sample instead of multiple
 
 # Output from Genome Coverage Checker
 
