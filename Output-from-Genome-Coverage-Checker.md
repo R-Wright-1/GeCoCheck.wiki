@@ -1,5 +1,3 @@
-# Output from Genome Coverage Checker
-
 The key output files are:
 - ```coverage_checker_output.tsv``` - This is the main output file that tells you about how many of the reads that Kraken2 assigned to each species have been mapped by either QUAST or Bowtie2. Each row is for a sample (or sample group) and a taxonomy ID. The columns are:
     - ```Sample``` - the sample name or sample grouping (from the metadata). If this is a sample grouping, all of the reads mapping to this taxonomy ID from all of the included samples have been used for this
