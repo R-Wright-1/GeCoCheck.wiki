@@ -21,6 +21,7 @@ Genome Coverage Checker wraps several tools, all of which should also be cited i
 - [QUAST](https://github.com/ablab/quast)
 - [Samtools](https://www.htslib.org/)
 - [KrakenTools](https://github.com/jenniferlu717/KrakenTools)
+- [matplotlib](https://matplotlib.org/stable/) (if you make the genome coverage plots)
 
 # Installation of Genome Coverage Checker
 
