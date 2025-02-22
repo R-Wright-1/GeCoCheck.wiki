@@ -1,0 +1,5 @@
+* [Introduction/purpose](https://github.com/R-Wright-1/genome_coverage_checker/wiki)
+* [Installation of Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Installation)
+* [Usage of Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Usage-of-Genome-Coverage-Checker)
+* [Output from Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Output-from-Genome-Coverage-Checker)
+* [Plotting Genome Coverage Checker results](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Plotting-Genome-Coverage-Checker-results)
