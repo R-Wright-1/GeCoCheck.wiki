@@ -12,7 +12,7 @@ cd quast-5.3.0
 ./setup.py install
 
 cd ..
-git clone --single-branch -b v0.0.2-beta https://github.com/R-Wright-1/genome_coverage_checker
+git clone https://github.com/R-Wright-1/genome_coverage_checker
 cd genome_coverage_checker
 pip install --editable .
 ```
