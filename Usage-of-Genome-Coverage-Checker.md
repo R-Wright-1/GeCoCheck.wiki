@@ -1,0 +1,77 @@
+# Usage of Genome Coverage Checker
+
+Before running Genome Coverage Checker, we're expecting that you've run Kraken2 on your samples and have four key things:
+- Unzipped fastq files with ```.fastq``` file extension (a single merged file containing forward and reverse reads for each sample)
+- Kraken2 kreport files with ```.kreport``` file extension
+- Kraken2 raw outputs with ```.kraken``` file extension
+- Metadata file containing sample names in one column (it is expected that these will be the same for each of the file names with their respective extensions) and the grouping in the second column
+
+You can find examples of all of these in the example_data folder. These came from the [Human Microbiome Project]() and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
+
+Basic usage with multiple samples:
+```
+coverage_pipeline.py \
+            --processors 6 \
+            --sample_metadata sample_data_coverage_checker/mgs_metadata.csv \
+            --project_name hmp_ibd \
+            --fastq_dir example_data/fastq_dir \
+            --kraken_kreport_dir example_data/kraken2_kreport_dir \
+            --kraken_outraw_dir example_data/kraken2_outraw_dir \
+            --output_dir hmp_coverage_checker \
+            --genome_dir genomes \
+            --bowtie2_db_dir bowtie2_db \
+            --assembly_folder assembly_folder \
+            --read_lim 100
+```
+Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run. The main output from this is in the example_data folder.
+
+Some of the files created take up quite a lot of space. If you're happy with the output, go ahead and zip up/remove the intermediates that we won't need for plotting:
+```
+tar -czvf hmp_coverage_checker/QUAST.tar.gz hmp_coverage_checker/QUAST
+tar -czvf hmp_coverage_checker/reads_mapped.tar.gz hmp_coverage_checker/reads_mapped
+tar -czvf hmp_coverage_checker/bowtie2_mapped.tar.gz hmp_coverage_checker/bowtie2_mapped
+rm -r hmp_coverage_checker/reads_mapped
+rm -r hmp_coverage_checker/bowtie2_mapped
+rm -r hmp_coverage_checker/QUAST
+rm hmp_coverage_checker/assembl*
+```
+
+### The key steps here are:
+
+1. Read in all kreports and combine them to get the genomes that we’ll need
+    - Relevant options here are ```--read_lim``` and ```--read_mean```
+2. Download all genomes
+    - Relevant options here are ```--species```, ```--all_domains```, ```--representative_only```, ```--assembly_folder``` and ```--genome_dir```
+3. Extract the reads for each taxonomy ID
+4. Combine the files for each taxonomy ID (across multiple samples for the sample groupings)
+5. Run QUAST
+6. Make bowtie2 databases & run bowtie2 for all taxonomy ID’s
+    - Relevant options here are ```--skip_bowtie2``` if only the QUAST output is wanted and ```--bowtie2_dir```
+7. Get the coverage and mapping of reads across the genomes - this is the step where we look at where each read starts and ends on the reference genome (it can be quite intensive)
+    - Relevant option here is ```--skip_coverage``` if this output isn't needed/wanted. Note that it will be needed for plotting coverage (this is a script that I'll be adding soon)
+8. Collate the output
+9. Optional clean-up of intermediate files
+    - Relevant option here is ```--skip_cleanup``` - this means that text files including some of the intermediate commands to be run will not be removed. This may be useful if something isn't working and you are trying to troubleshoot
+
+### All options:
+
+- ```--processors``` - the number of processors to use for running coverage checker
+- ```--fastq_dir``` - directory containing fastq files
+- ```--kraken_kreport_dir``` - directory containing kraken2 kreport files
+- ```--kraken_outraw_dir``` - directory containing kraken2 outraw files
+- ```--output_dir``` - directory to save output files to. This will be created if it doesn't already exist
+- ```--genome_dir``` - directory to download genome files to. If a file already exists in this folder with the name that will be used for downloading a genome, it won't be downloaded. This can save a lot of space and time if you will be downloading a lot of genomes or will be running coverage checker with different sets of data. The default is for genomes to be downloaded to a folder called `genomes` in `output_dir`
+- ```--bowtie2_dir``` - directory to save Bowtie2 database files to. If all of the relevant Bowtie2 files already exist in this folder with the expected name, they won't be recreated. As above, this can save time and space. The default is for Bowtie2 databases to be created in a folder called `bowtie2_db` in `output_dir`
+- ```--read_lim``` - Look at all taxa with > this number of reads mapped by Kraken (default: 0)
+- ```--read_mean``` - Look at all taxa with > this number of mean reads mapped by Kraken within sample groupings (default: 0)
+- ```--assembly_folder``` - The folder containing the assembly summaries for bacteria and archaea (default: these will be saved to the ```output_dir```/```sample_dir```, whichever is set)
+- ```--sample_metadata``` - Location of the sample metadata file. It is expected that this will be a CSV (comma separated) file with a header and two columns. The first column contains sample names and the second contains the sample groupings
+- ```--species``` - Location of the species file. An optional file containing a list of taxonomy ID's or species names to include
+- ```--project_name``` - Name of this project - this will be used for the grouping containing all samples
+- ```--rerun``` - If this flag is added, it will re-run everything regardless of whether the folder and a checkpoint already exist. The default behaviour is to rerun from whichever checkpoint was last saved
+- ```--all_domains``` - The default for coverage checker is for only the genomes of prokaryotes to be downloaded and checked. If you'd like to include all genomes then add this flag
+- ```--representative_only``` - The default for coverage checker is to use all genomes. If you'd like to limit the checking to only representative and reference genomes then add this flag
+- ```--skip_bowtie2``` - Whether to skip bowtie2 mapping. Default is to run bowtie2, but bowtie2 can be difficult to install on a mac so add this flag if you don't want to install bowtie2
+- ```--skip_coverage``` - Whether to skip getting coverage for all reads across the genomes. This can take a little while, so you can skip it if you don't think that this output is useful to you
+- ```--skip_cleanup``` - If you want to skip the cleanup. This will keep the intermediate files containing some of the commands run, e.g. for making bowtie2 databases. They may be helpful if you're trying to troubleshoot issues
+
