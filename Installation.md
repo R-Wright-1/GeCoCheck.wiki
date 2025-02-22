@@ -28,7 +28,9 @@ cd ..
 
 Get the Genome Coverage Checker code and install this:
 ```
-git clone https://github.com/R-Wright-1/genome_coverage_checker
-cd genome_coverage_checker
+wget https://github.com/R-Wright-1/genome_coverage_checker/archive/refs/tags/v0.0.2-beta.tar.gz
+tar -xvf v0.0.2-beta.tar.gz
+cd genome_coverage_checker-0.0.2-beta
 pip install --editable .
+rm v0.0.2-beta.tar.gz 
 ```
