@@ -2,7 +2,13 @@
   <img src="https://github.com/user-attachments/assets/5e06da2b-70d1-4851-9082-85f7569564bf" alt="image" width="300" />
 </p>
 
-# Genome Coverage Checker introduction/purpose
+* [Introduction/purpose](#Genome-Coverage-Checker-Introduction/purpose)
+* [Installation of Genome Coverage Checker](#Installation-of-Genome-Coverage-Checker)
+* [Usage of Genome Coverage Checker](#Usage-of-Genome-Coverage-Checker)
+* [Output from Genome Coverage Checker](#Output-from-genome-coverage-checker)
+* [Plotting Genome Coverage Checker results](#Plotting-Genome-Coverage-Checker-results)
+
+# Genome Coverage Checker Introduction/purpose
 
 In metagenomic analyses of microbiomes, one of the first steps is often the taxonomic classification of reads by comparison to a database of reference genomes. For samples from environments not represented well in databases, many taxonomic classifiers incorrectly identify very few microbial taxa. Lots of taxonomic classifiers also underestimate the already low diversity in low microbial biomass samples with high host contamination. In contrast, Kraken2 – one of the most used metagenomic taxonomic classification tools – identifies hundreds to thousands of microbial taxa in these samples. However, many of these taxa are likely to be false positives, for example, we have frequently found *Mycobacterium tuberculosis* in blood samples from healthy humans. Increasing the confidence threshold used by Kraken2 increases precision in simulated, mock, and human microbiome samples from well-characterized body sites. However, for environmental samples or those with low microbial biomass, e.g., tumour samples, this often results in most or all of the reads remaining unclassified, and its unclear whether this is because those taxa aren’t present, or because these taxa aren’t well represented in reference databases.
 
@@ -50,32 +56,35 @@ Before running Genome Coverage Checker, we're expecting that you've run Kraken2 
 - Kraken2 raw outputs with ```.kraken``` file extension
 - Metadata file containing sample names in one column (it is expected that these will be the same for each of the file names with their respective extensions) and the grouping in the second column
 
-You can find examples of all of these in the example_data folder. 
+You can find examples of all of these in the example_data folder. These came from the [Human Microbiome Project]() and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
 
 Basic usage with multiple samples:
 ```
 coverage_pipeline.py \
             --processors 6 \
             --fastq_dir example_data/fastq_dir \
-            --kraken_kreport_dir example_data/kraken_kreport_dir \
-            --kraken_outraw_dir example_data/kraken_outraw_dir \
-            --output_dir test
-            --sample_metadata example_data/metadata.csv \
-            --project_name cancer
+            --kraken_kreport_dir example_data/kraken2_kreport_dir \
+            --kraken_outraw_dir example_data/kraken2_outraw_dir \
+            --output_dir hmp_coverage_checker \
+            --genome_dir genomes \
+            --bowtie2_db_dir bowtie2_db \
+            --sample_metadata sample_data_coverage_checker/mgs_metadata.csv \
+            --project_name hmp_ibd \
+            --read_lim 100
 ```
-Note that on a M1 MacBook Air with 16GB RAM, this took <5 minutes to run.
+Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run. The main output from this is in the example_data folder.
 
 ### The key steps here are:
 
 1. Read in all kreports and combine them to get the genomes that we’ll need
     - Relevant options here are ```--read_lim``` and ```--read_mean```
 2. Download all genomes
-    - Relevant options here are ```--species```, ```--all_domains``` and ```--representative_only```
+    - Relevant options here are ```--species```, ```--all_domains```, ```--representative_only``` and ```--genome_dir```
 3. Extract the reads for each taxonomy ID
 4. Combine the files for each taxonomy ID (across multiple samples for the sample groupings)
 5. Run QUAST
 6. Make bowtie2 databases & run bowtie2 for all taxonomy ID’s
-    - Relevant option here is ```--skip_bowtie2``` if only the QUAST output is wanted
+    - Relevant options here are ```--skip_bowtie2``` if only the QUAST output is wanted and ```--bowtie2_dir```
 7. Get the coverage and mapping of reads across the genomes - this is the step where we look at where each read starts and ends on the reference genome (it can be quite intensive)
     - Relevant option here is ```--skip_coverage``` if this output isn't needed/wanted. Note that it will be needed for plotting coverage (this is a script that I'll be adding soon)
 8. Collate the output
@@ -90,6 +99,8 @@ Note that on a M1 MacBook Air with 16GB RAM, this took <5 minutes to run.
 - ```--kraken_kreport_dir``` - directory containing kraken2 kreport files
 - ```--kraken_outraw_dir``` - directory containing kraken2 outraw files
 - ```--output_dir``` - directory to save output files to. This will be created if it doesn't already exist
+- ```--genome_dir``` - directory to download genome files to. If a file already exists in this folder with the name that will be used for downloading a genome, it won't be downloaded. This can save a lot of space and time if you will be downloading a lot of genomes or will be running coverage checker with different sets of data. The default is for genomes to be downloaded to a folder called `genomes` in `output_dir`
+- ```--bowtie2_dir``` - directory to save Bowtie2 database files to. If all of the relevant Bowtie2 files already exist in this folder with the expected name, they won't be recreated. As above, this can save time and space. The default is for Bowtie2 databases to be created in a folder called `bowtie2_db` in `output_dir`
 - ```--read_lim``` - Look at all taxa with > this number of reads mapped by Kraken (default: 0)
 - ```--read_mean``` - Look at all taxa with > this number of mean reads mapped by Kraken within sample groupings (default: 0)
 - ```--assembly_folder``` - The folder containing the assembly summaries for bacteria and archaea (default: these will be saved to the ```output_dir```/```sample_dir```, whichever is set)
@@ -104,7 +115,7 @@ Note that on a M1 MacBook Air with 16GB RAM, this took <5 minutes to run.
 - ```--skip_cleanup``` - If you want to skip the cleanup. This will keep the intermediate files containing some of the commands run, e.g. for making bowtie2 databases. They may be helpful if you're trying to troubleshoot issues
 - ```--sample_name``` - The sample name if running with a single sample instead of multiple
 
-# Output from genome coverage checker
+# Output from Genome Coverage Checker
 
 The key output files are:
 - ```coverage_checker_output.tsv``` - This is the main output file that tells you about how many of the reads that Kraken2 assigned to each species have been mapped by either QUAST or Bowtie2. Each row is for a sample (or sample group) and a taxonomy ID. The columns are:
@@ -139,3 +150,87 @@ The key output files are:
 Other metrics that may be of interest:
 - Expected genome fraction (%) - this can be calculated by multiplying the number of reads that Kraken2 assigned by the length of reads (in bp) and then dividing this by the reference genome length and converting it to a percentage (*i.e.*, ((```Kraken reads assigned``` x ```read_length (bp)```) / ```Reference genome length (bp)) x 100```
 - Expected:actual ratio - the ratio between the expected genome fraction and the actual genome fraction present. If coverage of Kraken2-assigned reads is fairly uniform across the genome, this will be approaching 1. Low numbers indicate that reads may be clustered in some areas of the genome
+
+# Plotting Genome Coverage Checker results
+
+Genome Coverage Checker results can be plotted using the ```plot_coverage.py``` script. There are a couple of different options for running this, but you must have run coverage checker *without* the ```skip_coverage``` option. 
+
+You can choose to run the plotting script in a sample-centric or a taxon-centric way. With the example data as run above, this would look like this:
+
+#### Taxon-centric
+
+So if we want to look at taxonomy ID's 39491, 821 and 357276 across all samples:
+```
+plot_coverage.py \
+            --running taxon \
+            --project_folder hmp_coverage_checker \
+            --taxid 39491,821,357276
+```
+Files created: ```39491 Agathobacter rectalis.png```, ```821 Phocaeicola vulgatus.png``` and ```357276 Phocaeicola dorei.png```
+
+Or if we wanted to look at taxonomy ID 165179 in only the sample groupings hmp_ibd, CD and nonIBD:
+```
+plot_coverage.py \
+            --running taxon \
+            --samples hmp_ibd,CD,nonIBD \
+            --project_folder hmp_coverage_checker \
+            --taxid 165179
+```
+File created: ```165179 Segatella copri.png```
+
+Note that with the way that this was run with the metadata table above, CD and nonIBD are our two metadata groupings, each with six samples, while hmp_ibd contains reads from all samples. 
+
+#### Sample-centric
+
+Plot the top 20 taxa (by the number of reads that Kraken assigned to them) in the overall grouping hmp_ibd:
+```
+plot_coverage.py \
+            --running sample \
+            --top_taxa 20 \
+            --project_folder hmp_coverage_checker \
+            --samples hmp_ibd
+```
+File created: ```hmp_ibd_kraken_top20.png```
+
+Plot the top 15 taxa (by the QUAST genome fraction) in the overall grouping hmp_ibd:
+```
+plot_coverage.py \
+            --running sample \
+            --top_taxa 15 \
+            --sort_by genome_fraction \
+            --project_folder hmp_coverage_checker \
+            --samples hmp_ibd
+```
+File created: ```hmp_ibd_genome_fraction_top15.png```
+
+Plot the top 30 taxa (by the proportion of Kraken2 reads that QUAST mapped to the genome) in the overall grouping hmp_ibd:
+```
+plot_coverage.py \
+            --running sample \
+            --top_taxa 30 \
+            --sort_by QUAST \
+            --project_folder hmp_coverage_checker \
+            --samples hmp_ibd
+```
+File created: ```hmp_ibd_QUAST_top30.png```
+
+Plot only the taxonomy ID's 39491,821 and 357276 in the overall grouping hmp_ibd and in the sample MSM79HA3:
+```
+plot_coverage.py \
+            --running sample \
+            --project_folder hmp_coverage_checker \
+            --samples hmp_ibd,MSM79HA3 \
+            --taxid 39491,821,357276
+```
+Files created: ```hmp_ibd.png``` and ```MSM79HA3.png```
+
+### All options:
+
+- ```--running``` - whether to run in sample-centric or taxon-centric mode (options: ```taxon```/```sample```).
+- ```---taxid``` - Which taxonomy ID's to plot. This can be a single taxonomy ID or a list separated by commas (e.g. ```980563,622,2949971``` or ```562```). This can be used in both running modes. 
+- ```--samples``` - Which sample(s) to plot. This can be a single sample name or a list separated by commas (e.g. Sample1,Sample2,Sample3). This can be used in both running modes.
+- ```--top_taxa``` - How many taxa to plot (only used for sample-centric mode).
+- ```--sort_by``` - How to determine which are the top taxa (options: ```genome_fraction```/```kraken```/```QUAST```/```bowtie2``` corresponding to the columns ```QUAST genome fraction (%)```/```Kraken reads assigned```/```Proportion kraken reads mapped with QUAST```/```Proportion kraken reads mapped with Bowtie2```, respectively, in the coverage checker output). Note that if you choose QUAST/bowtie2 and ran coverage checker without a read limit then this may not be very helpful (only used for sample-centric mode). 
+- ```--project_folder``` - The folder containing the coverage checker output. It is expected that this contains coverage_checker_output.tsv and the coverage folder at a minimum.
+- ```--dpi``` - The dpi to save the figures with. Note that this may need to be reduced if plotting a large number of taxa or samples.
+- ```--granularity``` - Used as the interval for plotting coverage. Default is 1000. Decreasing this will slow down plotting time but increase accuracy, and increasing it will speed it up and decrease accuracy.
