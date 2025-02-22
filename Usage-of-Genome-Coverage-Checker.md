@@ -1,5 +1,3 @@
-# Usage of Genome Coverage Checker
-
 Before running Genome Coverage Checker, we're expecting that you've run Kraken2 on your samples and have four key things:
 - Unzipped fastq files with ```.fastq``` file extension (a single merged file containing forward and reverse reads for each sample)
 - Kraken2 kreport files with ```.kreport``` file extension
