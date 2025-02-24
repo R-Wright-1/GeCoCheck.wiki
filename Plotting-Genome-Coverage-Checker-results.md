@@ -14,9 +14,9 @@ plot_coverage.py \
 **Files created:**
 <details>
    <summary>39491 Agathobacter rectalis.png</summary>
-   
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/348964fd-7374-44cf-b45d-9eefed7aacc0" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/d5b0c1e9-d679-4837-872a-e5d2619c4e82" alt="image" width="1200" />
 </p>
 
 </details>
@@ -24,7 +24,7 @@ plot_coverage.py \
    <summary>821 Phocaeicola vulgatus.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/4be56545-cbd6-48e9-9308-2d1353e4476c" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/71374a69-fe94-4e57-b6c1-c2c3c31c2682" alt="image" width="1200" />
 </p>
 
 </details>
@@ -32,7 +32,7 @@ plot_coverage.py \
    <summary>357276 Phocaeicola dorei.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/47efd56c-094a-44cb-9187-b7db880b2857" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/d0b2c791-e8f6-4328-b6e7-4f38bc6b623b" alt="image" width="1200" />
 </p>
 
 </details>
@@ -50,7 +50,7 @@ plot_coverage.py \
    <summary>165179 Segatella copri.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6f99202c-6335-4d5f-9fc4-498ed015f68f" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/a309ec84-d16c-40a5-a4cd-7a9250c0e074" alt="image" width="1200" />
 </p>
 
 </details>
@@ -72,7 +72,7 @@ plot_coverage.py \
    <summary>hmp_ibd_kraken_top20.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d2bfb96a-624a-4419-a8ef-f2e933419b74" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/b3e4773b-07e4-4997-9bf5-b727a890044a" alt="image" width="1200" />
 </p>
 
 </details>
@@ -91,7 +91,7 @@ plot_coverage.py \
    <summary>hmp_ibd_genome_fraction_top15.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9406df91-ab00-43ce-b79c-692c31bb95b9" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/e629c608-5816-4c49-9f0e-f7f66ce8f1bb" alt="image" width="1200" />
 </p>
 
 </details>
@@ -110,7 +110,7 @@ plot_coverage.py \
    <summary>hmp_ibd_QUAST_top30.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/20c08300-6173-4b50-b1d1-676784e91362" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/d6475a9a-4a4b-4ed1-952f-d68c25b78aaf" alt="image" width="1200" />
 </p>
 
 </details>
@@ -128,7 +128,7 @@ plot_coverage.py \
    <summary>hmp_ibd.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ea9f6af3-8f24-4104-a034-89c4e81008eb" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/d69666bc-7a07-4fca-b461-ae549b211a16" alt="image" width="1200" />
 </p>
 
 </details>
@@ -136,7 +136,7 @@ plot_coverage.py \
    <summary>MSM79HA3.png</summary>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/5bc3783c-b10b-4613-8e41-575b693c021c" alt="image" width="1200" />
+  <img src="https://github.com/user-attachments/assets/ffe0a99d-8dd1-435f-bd9a-23bf09f6c821" alt="image" width="1200" />
 </p>
 
 </details>
