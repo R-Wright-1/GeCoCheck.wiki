@@ -1,12 +1,4 @@
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/5e06da2b-70d1-4851-9082-85f7569564bf" alt="image" width="300" />
-</p>
-
-
-***
-
-
-## Contents
+## Contents <img src="https://github.com/user-attachments/assets/5e06da2b-70d1-4851-9082-85f7569564bf" align="right" width="280px"/>
 
 * [Introduction/purpose](#Genome-Coverage-Checker-Introduction/purpose)
 * [Installation of Genome Coverage Checker](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Installation)
