@@ -1,8 +1,28 @@
+## Prerequisites
+
 Before running Genome Coverage Checker, we're expecting that you've run Kraken2 on your samples and have four key things:
 - Unzipped fastq files with ```.fastq``` file extension (a single merged file containing forward and reverse reads for each sample)
 - Kraken2 kreport files with ```.kreport``` file extension
 - Kraken2 raw outputs with ```.kraken``` file extension
 - Metadata file containing sample names in one column (it is expected that these will be the same for each of the file names with their respective extensions) and the grouping in the second column
+
+## Estimating the amount of storage space needed
+
+Genome Coverage Checker will create quite a lot of intermediate files. If you are concerned about storage space, you can estimate the amount needed for some of the steps:
+- Genome fasta files ~5MB per genome (based on average bacterial genome size)
+- Genome bowtie2 files ~20MB per genome (based on average bacterial genome size)
+- Reads mapped: size of unzipped fastq files x average proportion of reads classified x 3
+- Bowtie2 mapped: size of unzipped fastq files x average proportion of reads classified x ~2.5 if setting ```grouped_samples_only```, or x ~3.75 if not
+- QUAST output: size of unzipped fastq files x average proportion of reads classified x ~4.3 if setting ```grouped_samples_only```, or x ~7 if not
+
+The storage necessary for the example below is:
+- Genomes: 209.6 MB
+- Bowtie2 databases: 771.4 MB
+- All other output files: 489.3 MB
+
+You will also need ~190 MB for the bacterial and archaeal assembly summaries, but these files are deleted at the end as long as ```skip_cleanup``` isn't set.
+
+## Running Genome Coverage Checker
 
 You can find examples of all of these in the example_data folder. These came from the [Human Microbiome Project]() and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
 
@@ -21,7 +41,7 @@ coverage_pipeline.py \
             --assembly_folder assembly_folder \
             --read_lim 100
 ```
-Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run. The main output from this is in the example_data folder.
+Note that on a M1 MacBook Air with 16GB RAM, this took ~4 minutes to run. The main output from this is in the example_data folder.
 
 Some of the files created take up quite a lot of space. If you're happy with the output, go ahead and zip up/remove the intermediates that we won't need for plotting:
 ```
