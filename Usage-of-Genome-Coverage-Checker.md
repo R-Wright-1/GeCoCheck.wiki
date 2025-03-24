@@ -1,3 +1,5 @@
+## Note these directions are for v0.0.2-beta
+
 ## Prerequisites
 
 Before running Genome Coverage Checker, we're expecting that you've run Kraken2 on your samples and have four key things:
