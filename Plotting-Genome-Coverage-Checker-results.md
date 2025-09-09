@@ -17,7 +17,7 @@ plot_coverage.py \
 
 <p align="center">
 
-<img width="4256" height="4408" alt="39491 Agathobacter rectalis Bowtie2" src="https://github.com/user-attachments/assets/e934de79-f19a-45c5-976e-ae2ec444f362" />
+<img width="1200" alt="39491 Agathobacter rectalis Bowtie2" src="https://github.com/user-attachments/assets/e934de79-f19a-45c5-976e-ae2ec444f362" />
 
 </p>
 
@@ -27,7 +27,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="4256" height="4408" alt="821 Phocaeicola vulgatus Bowtie2" src="https://github.com/user-attachments/assets/52d83c57-62d1-460b-a643-d10b2cc1cfae" />
+<img width="1200" alt="821 Phocaeicola vulgatus Bowtie2" src="https://github.com/user-attachments/assets/52d83c57-62d1-460b-a643-d10b2cc1cfae" />
 
 </p>
 
@@ -37,7 +37,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="4256" height="4408" alt="357276 Phocaeicola dorei Bowtie2" src="https://github.com/user-attachments/assets/2758f820-86e2-4103-8463-eea0f1ac181a" />
+<img width="1200" alt="357276 Phocaeicola dorei Bowtie2" src="https://github.com/user-attachments/assets/2758f820-86e2-4103-8463-eea0f1ac181a" />
 
 </p>
 
@@ -57,7 +57,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="4175" height="1856" alt="165179 Segatella copri Bowtie2" src="https://github.com/user-attachments/assets/ef32161e-9bde-413c-a951-da1ebf42a01a" />
+<img width="1200" alt="165179 Segatella copri Bowtie2" src="https://github.com/user-attachments/assets/ef32161e-9bde-413c-a951-da1ebf42a01a" />
 
 </p>
 
@@ -78,7 +78,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="4175" height="1904" alt="165179 Segatella copri Minimap2" src="https://github.com/user-attachments/assets/38e667dc-fca8-4c2a-9f97-a61c80f59e65" />
+<img width="1200" alt="165179 Segatella copri Minimap2" src="https://github.com/user-attachments/assets/38e667dc-fca8-4c2a-9f97-a61c80f59e65" />
 
 </p>
 
@@ -100,7 +100,7 @@ plot_coverage.py \
    <summary>hmp_ibd_kraken_top20 Bowtie2.png</summary>
 
 <p align="center">
-  <img width="4795" height="6235" alt="hmp_ibd_kraken_top20 Bowtie2" src="https://github.com/user-attachments/assets/ffdb720f-86cf-49cd-abfe-3e24cecda00a" />
+  <img width="1200" alt="hmp_ibd_kraken_top20 Bowtie2" src="https://github.com/user-attachments/assets/ffdb720f-86cf-49cd-abfe-3e24cecda00a" />
 </p>
 
 </details>
@@ -120,7 +120,7 @@ plot_coverage.py \
 
 <p align="center">
 
-  <img width="4795" height="4930" alt="hmp_ibd_genome_fraction_top15 Bowtie2" src="https://github.com/user-attachments/assets/345ab76d-e487-43f3-9789-7a6f6df7e6b5" />
+  <img width="1200" alt="hmp_ibd_genome_fraction_top15 Bowtie2" src="https://github.com/user-attachments/assets/345ab76d-e487-43f3-9789-7a6f6df7e6b5" />
 
 </p>
 
@@ -142,7 +142,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="5006" height="8845" alt="hmp_ibd_minimap2_top30 Minimap2" src="https://github.com/user-attachments/assets/8f3e6de8-4b31-4e92-8956-43cc3abe31b4" />
+<img width="1200" alt="hmp_ibd_minimap2_top30 Minimap2" src="https://github.com/user-attachments/assets/8f3e6de8-4b31-4e92-8956-43cc3abe31b4" />
 
 </p>
 
@@ -162,7 +162,7 @@ plot_coverage.py \
 
 <p align="center">
   
-<img width="4662" height="1850" alt="hmp_ibd Bowtie2" src="https://github.com/user-attachments/assets/4d6a4933-4212-4478-805f-285c7a4aa177" />
+<img width="1200" alt="hmp_ibd Bowtie2" src="https://github.com/user-attachments/assets/4d6a4933-4212-4478-805f-285c7a4aa177" />
 
 </p>
 
@@ -172,7 +172,7 @@ plot_coverage.py \
 
 <p align="center">
 
-  <img width="4662" height="1850" alt="MSM79HA3 Bowtie2" src="https://github.com/user-attachments/assets/9bbd4e96-4241-4b7d-a966-7fb063d3351a" />
+  <img width="1200" alt="MSM79HA3 Bowtie2" src="https://github.com/user-attachments/assets/9bbd4e96-4241-4b7d-a966-7fb063d3351a" />
 
 </p>
 
