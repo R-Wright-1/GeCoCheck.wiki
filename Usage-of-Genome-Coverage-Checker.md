@@ -1,4 +1,4 @@
-## Note these directions are for v0.0.2-beta
+## Note these directions are for v0.0.4-beta
 
 ## Prerequisites
 
@@ -10,23 +10,29 @@ Before running Genome Coverage Checker, we're expecting that you've run Kraken2 
 
 ## Estimating the amount of storage space needed
 
-Genome Coverage Checker will create quite a lot of intermediate files. If you are concerned about storage space, you can estimate the amount needed for some of the steps:
-- Genome fasta files ~5MB per genome (based on average bacterial genome size)
-- Genome bowtie2 files ~20MB per genome (based on average bacterial genome size)
+Genome Coverage Checker will create quite a lot of intermediate files. As it starts running, it will tell you how many samples and how many taxa it will be running on. You can use this to calculate some approximate sizes needed if you are worried:
+- Genome fasta files ~5MB per genome (based on average bacterial genome size; e.g. E. coli = 5.7 MB unzipped, XX MB zipped)
+- Genome bowtie2 files ~10-20MB per genome (based on average bacterial genome size; e.g. E. coli = 16.3 MB)
 - Reads mapped: size of unzipped fastq files x average proportion of reads classified x 3
-- Bowtie2 mapped: size of unzipped fastq files x average proportion of reads classified x ~2.5 if setting ```grouped_samples_only```, or x ~3.75 if not
-- QUAST output: size of unzipped fastq files x average proportion of reads classified x ~4.3 if setting ```grouped_samples_only```, or x ~7 if not
+- Bowtie2 mapped: size of unzipped fastq files x average proportion of reads classified x ~3.75 with default settings
+- Minimap2 mapped: size of unzipped fastq files x average proportion of reads classified x ~1 with default settings
 
-The storage necessary for the example below is:
-- Genomes: 209.6 MB
-- Bowtie2 databases: 771.4 MB
-- All other output files: 489.3 MB
+If you wanted to save space, you could run the initial steps to generate the combined kreport and then run the taxa in batches using the `--species` option for giving a list of taxonomy ID's/species names. 
+
+The storage necessary for the example below (with no read limit and ~40% classified) is:
+- Unzipped fastq files: 112.9 MB
+- Genomes: 1.37 GB
+- Bowtie2 databases: 5.35 GB
+- `reads_mapped`: 138.4 MB
+- `bowtie2_mapped`: 163.4 MB
+- `coverage`: 31.1 MB
+- All files/folders within `--output_dir` (i.e. including `reads_mapped`, `bowtie2_mapped` and `coverage`): 413.1 MB
 
 You will also need ~190 MB for the bacterial and archaeal assembly summaries, but these files are deleted at the end as long as ```skip_cleanup``` isn't set.
 
 ## Running Genome Coverage Checker
 
-You can find examples of all of these in the example_data folder. These came from the [Human Microbiome Project]() and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
+You can find examples of all of these in the example_data folder. These came from the Human Microbiome Project and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
 
 Basic usage with multiple samples:
 ```
@@ -41,18 +47,18 @@ coverage_pipeline.py \
             --genome_dir genomes \
             --bowtie2_db_dir bowtie2_db \
             --assembly_folder assembly_folder \
-            --read_lim 100
+            --coverage_program Both
 ```
-Note that on a M1 MacBook Air with 16GB RAM, this took ~4 minutes to run. The main output from this is in the example_data folder.
+Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run (with no read limit set). The main output from this is in the example_data folder.
 
 Some of the files created take up quite a lot of space. If you're happy with the output, go ahead and zip up/remove the intermediates that we won't need for plotting:
 ```
-tar -czvf hmp_coverage_checker/QUAST.tar.gz hmp_coverage_checker/QUAST
 tar -czvf hmp_coverage_checker/reads_mapped.tar.gz hmp_coverage_checker/reads_mapped
 tar -czvf hmp_coverage_checker/bowtie2_mapped.tar.gz hmp_coverage_checker/bowtie2_mapped
+tar -czvf hmp_coverage_checker/minimap2_mapped.tar.gz hmp_coverage_checker/minimap2_mapped
 rm -r hmp_coverage_checker/reads_mapped
 rm -r hmp_coverage_checker/bowtie2_mapped
-rm -r hmp_coverage_checker/QUAST
+rm -r hmp_coverage_checker/minimap2_mapped
 rm hmp_coverage_checker/assembl*
 ```
 
@@ -63,14 +69,15 @@ rm hmp_coverage_checker/assembl*
 2. Download all genomes
     - Relevant options here are ```--species```, ```--all_domains```, ```--representative_only```, ```--assembly_folder``` and ```--genome_dir```
 3. Extract the reads for each taxonomy ID
+    - Relevant option here is ```--skip_duplicate_check```
 4. Combine the files for each taxonomy ID (across multiple samples for the sample groupings)
-5. Run QUAST
-6. Make bowtie2 databases & run bowtie2 for all taxonomy ID’s
-    - Relevant options here are ```--skip_bowtie2``` if only the QUAST output is wanted and ```--bowtie2_dir```
-7. Get the coverage and mapping of reads across the genomes - this is the step where we look at where each read starts and ends on the reference genome (it can be quite intensive)
-    - Relevant option here is ```--skip_coverage``` if this output isn't needed/wanted. Note that it will be needed for plotting coverage (this is a script that I'll be adding soon)
-8. Collate the output
-9. Optional clean-up of intermediate files
+    - Relevant options here are ```--grouped_samples_only``` and ```--no_grouped_samples```
+5. Run Bowtie2/Minimap2
+    - Relevant options here are ```--bowtie2_db_dir```, ```--bowtie2_setting``` and ```--coverage_program```
+6. Get the coverage and mapping of reads across the genomes - this is the step where we look at where each read starts and ends on the reference genome
+    - Relevant options here are ```--skip_coverage```, ```--mapq_threshold``` and ```--identity_threshold```. Note that this is needed for plotting coverage so if you use ```--skip_coverage``` then you will need to rerun if you want to plot coverage.
+7. Collate the output
+8. Optional clean-up of intermediate files
     - Relevant option here is ```--skip_cleanup``` - this means that text files including some of the intermediate commands to be run will not be removed. This may be useful if something isn't working and you are trying to troubleshoot
 
 ### All options:
@@ -91,7 +98,13 @@ rm hmp_coverage_checker/assembl*
 - ```--rerun``` - If this flag is added, it will re-run everything regardless of whether the folder and a checkpoint already exist. The default behaviour is to rerun from whichever checkpoint was last saved
 - ```--all_domains``` - The default for coverage checker is for only the genomes of prokaryotes to be downloaded and checked. If you'd like to include all genomes then add this flag
 - ```--representative_only``` - The default for coverage checker is to use all genomes. If you'd like to limit the checking to only representative and reference genomes then add this flag
-- ```--skip_bowtie2``` - Whether to skip bowtie2 mapping. Default is to run bowtie2, but bowtie2 can be difficult to install on a mac so add this flag if you don't want to install bowtie2
 - ```--skip_coverage``` - Whether to skip getting coverage for all reads across the genomes. This can take a little while, so you can skip it if you don't think that this output is useful to you
 - ```--skip_cleanup``` - If you want to skip the cleanup. This will keep the intermediate files containing some of the commands run, e.g. for making bowtie2 databases. They may be helpful if you're trying to troubleshoot issues
+- ```--bowtie2_setting``` - The default bowtie2 setting to use. Options are very-fast, fast, sensitive or very-sensitive. Default is sensitive (same as Bowtie2 default)
+- ```-skip_duplicate_check``` - If you want to skip the check for duplicates within the fastq files. Note that this step can take a while if you have a lot of samples - it was mainly added because you'll get some weird results if you have duplicate reads in your files. This can happen if you rerun coverage checker using the same output folder
+- ```--grouped_samples_only``` - If you only want to run coverage checker with the grouped samples (i.e. by metadata variable or overall). The default is to run coverage checker individually on each sample, but if you only want the overall results, it will save on computation time to run coverage checker with this option
+- ```--no_grouped_samples``` - If you only want to run coverage checker on the individual samples. The default is to run coverage checker individually on each sample as well as on the groups
+- ```--coverage_program``` - Which of the programs to use for getting coverage across the genome. Default is Bowtie2
+- ```--mapq_threshold``` - The threshold to use to determine coverage within the genomes. Note that this is not used if you have set --skip_coverage
+- ```--identity_threshold``` - The threshold to use to determine coverage within the genomes. Note that this is not used if you have set --skip_coverage
 
