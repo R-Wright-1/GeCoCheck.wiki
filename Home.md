@@ -22,7 +22,7 @@ Genome Coverage Checker wraps several tools, all of which should also be cited i
 - [Pandas](https://pandas.pydata.org/)
 - [Biopython](https://biopython.org/docs/latest/index.html)
 - [Bowtie2](https://github.com/BenLangmead/bowtie2)
-- [QUAST](https://github.com/ablab/quast)
+- [Minimap2](https://github.com/lh3/minimap2)
 - [Samtools](https://www.htslib.org/)
 - [KrakenTools](https://github.com/jenniferlu717/KrakenTools)
 - [matplotlib](https://matplotlib.org/stable/) (if you make the genome coverage plots)
