@@ -37,3 +37,17 @@ coverage_pipeline.py \
             --read_lim 100
 ```
 At the end of this, you should have a folder called `hmp_coverage_checker` that contains all of the results. As it is running, it should tell you that it is running on 49 taxa and 13 samples. Using 12 threads, this took 199.8 seconds to run.
+
+You can also check the plotting script:
+```
+plot_coverage.py \
+            --running sample \
+            --project_folder hmp_coverage_checker \
+            --samples hmp_ibd,MSM79HA3 \
+            --taxid 39491,821,357276
+
+plot_coverage.py \
+            --running taxon \
+            --project_folder hmp_coverage_checker \
+            --taxid 39491,821,357276
+```
