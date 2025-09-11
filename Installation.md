@@ -20,3 +20,20 @@ git clone https://github.com/R-Wright-1/genome_coverage_checker
 cd genome_coverage_checker
 pip install --editable .
 ```
+
+## Check that everything is working with a test run
+
+If you stay in the above folder, it has the example data folder already there. 
+```
+coverage_pipeline.py \
+            --processors 12 \
+            --sample_metadata example_data/mgs_metadata.csv \
+            --project_name hmp_ibd \
+            --fastq_dir example_data/fastq_dir \
+            --kraken_kreport_dir example_data/kraken_kreport_dir \
+            --kraken_outraw_dir example_data/kraken_outraw_dir \
+            --output_dir hmp_coverage_checker \
+            --coverage_program Both \
+            --read_lim 100
+```
+At the end of this, you should have a folder called `hmp_coverage_checker` that contains all of the results. As it is running, it should tell you that it is running on 49 taxa and 13 samples. Using 12 threads, this took 199.8 seconds to run.
