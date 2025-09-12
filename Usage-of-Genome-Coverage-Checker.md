@@ -3,32 +3,12 @@
 ## Prerequisites
 
 Before running Genome Coverage Checker, we're expecting that you've run Kraken2 on your samples and have four key things:
-- Unzipped fastq files with ```.fastq``` file extension (a single merged file containing forward and reverse reads for each sample)
+- Unzipped fastq files with ```.fastq``` file extension (a single merged file containing forward and reverse reads for each sample - **these should be the exact files used for running Kraken2 as the sequence ID's need to match between these and the Kraken2 raw outputs**)
 - Kraken2 kreport files with ```.kreport``` file extension
 - Kraken2 raw outputs with ```.kraken``` file extension
 - Metadata file containing sample names in one column (it is expected that these will be the same for each of the file names with their respective extensions) and the grouping in the second column
 
-## Estimating the amount of storage space needed
-
-Genome Coverage Checker will create quite a lot of intermediate files. As it starts running, it will tell you how many samples and how many taxa it will be running on. You can use this to calculate some approximate sizes needed if you are worried:
-- Genome fasta files ~5MB per genome (based on average bacterial genome size; e.g. E. coli = 5.7 MB unzipped, XX MB zipped)
-- Genome bowtie2 files ~10-20MB per genome (based on average bacterial genome size; e.g. E. coli = 16.3 MB)
-- Reads mapped: size of unzipped fastq files x average proportion of reads classified x 3
-- Bowtie2 mapped: size of unzipped fastq files x average proportion of reads classified x ~3.75 with default settings
-- Minimap2 mapped: size of unzipped fastq files x average proportion of reads classified x ~1 with default settings
-
-If you wanted to save space, you could run the initial steps to generate the combined kreport and then run the taxa in batches using the `--species` option for giving a list of taxonomy ID's/species names. 
-
-The storage necessary for the example below (with no read limit and ~40% classified) is:
-- Unzipped fastq files: 112.9 MB
-- Genomes: 1.37 GB
-- Bowtie2 databases: 5.35 GB
-- `reads_mapped`: 138.4 MB
-- `bowtie2_mapped`: 163.4 MB
-- `coverage`: 31.1 MB
-- All files/folders within `--output_dir` (i.e. including `reads_mapped`, `bowtie2_mapped` and `coverage`): 413.1 MB
-
-You will also need ~190 MB for the bacterial and archaeal assembly summaries, but these files are deleted at the end as long as ```skip_cleanup``` isn't set.
+**If you have used a different taxonomic classifier that gives a similar output format and you'd like to run Genome Coverage Checker on that, please get in touch! I'd love to adapt this to work with other classifiers but don't have output of my own to work on, so I'd be happy to help with this.**
 
 ## Running Genome Coverage Checker
 
@@ -108,3 +88,24 @@ rm hmp_coverage_checker/assembl*
 - ```--mapq_threshold``` - The threshold to use to determine coverage within the genomes. Note that this is not used if you have set --skip_coverage
 - ```--identity_threshold``` - The threshold to use to determine coverage within the genomes. Note that this is not used if you have set --skip_coverage
 
+## Estimating the amount of storage space needed
+
+Genome Coverage Checker will create quite a lot of intermediate files. As it starts running, it will tell you how many samples and how many taxa it will be running on. You can use this to calculate some approximate sizes needed if you are worried:
+- Genome fasta files ~5MB per genome (based on average bacterial genome size; e.g. E. coli = 5.7 MB unzipped, XX MB zipped)
+- Genome bowtie2 files ~10-20MB per genome (based on average bacterial genome size; e.g. E. coli = 16.3 MB)
+- Reads mapped: size of unzipped fastq files x average proportion of reads classified x 3
+- Bowtie2 mapped: size of unzipped fastq files x average proportion of reads classified x ~3.75 with default settings
+- Minimap2 mapped: size of unzipped fastq files x average proportion of reads classified x ~1 with default settings
+
+If you wanted to save space, you could run the initial steps to generate the combined kreport and then run the taxa in batches using the `--species` option for giving a list of taxonomy ID's/species names. 
+
+The storage necessary for the example above (with no read limit and ~40% classified) is:
+- Unzipped fastq files: 112.9 MB
+- Genomes: 1.37 GB
+- Bowtie2 databases: 5.35 GB
+- `reads_mapped`: 138.4 MB
+- `bowtie2_mapped`: 163.4 MB
+- `coverage`: 31.1 MB
+- All files/folders within `--output_dir` (i.e. including `reads_mapped`, `bowtie2_mapped` and `coverage`): 413.1 MB
+
+You will also need ~190 MB for the bacterial and archaeal assembly summaries, but these files are deleted at the end as long as ```skip_cleanup``` isn't set.
