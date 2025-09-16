@@ -1,5 +1,13 @@
 Genome Coverage Checker results can be plotted using the ```plot_coverage.py``` script. There are a couple of different options for running this, but you must have run coverage checker *without* the ```skip_coverage``` option. 
 
+## Prerequisites
+
+Before running the plotting script, you must have run the `coverage_pipeline.py` script (see [this page](https://github.com/R-Wright-1/genome_coverage_checker/wiki/Usage-of-Genome-Coverage-Checker) for more details). 
+
+You will give the ```plot_coverage.py``` script the output folder from your Genome Coverage Checker run, and it will use the `output_dir/coverage_checker_output.tsv` file as well as the individual files within the `output_dir/coverage` folder. If you have moved files since running Genome Coverage Checker then this plotting script may not work. 
+
+## Running the plotting script
+
 You can choose to run the plotting script in a sample-centric or a taxon-centric way. With the example data as run in the Usage example, this would look like this:
 
 ## Taxon-centric
