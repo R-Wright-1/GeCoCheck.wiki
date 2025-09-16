@@ -29,7 +29,7 @@ The key output files are:
     - ```bowtie2_db``` - folder containing Bowtie2-formatted databases for all downloaded genomes
     - ```reads_mapped``` - reads extracted by ```extract_kraken_reads_modified.py``` (this is modified from [KrakenTools](https://github.com/jenniferlu717/KrakenTools)) belonging to each taxonomy ID within each sample
     - ```bowtie2_mapped``` - folder containing reads from samples that were mapped by Bowtie2 onto reference genomes. Note that Bowtie2 creates ```.sam``` files that are then converted to ```.paf``` files
-    - - ```minimap2_mapped``` - folder containing reads from samples that were mapped by Minimap2 onto reference genomes. Note that Minimap2 creates ```.paf``` files
+    - ```minimap2_mapped``` - folder containing reads from samples that were mapped by Minimap2 onto reference genomes. Note that Minimap2 creates ```.paf``` files
     - ```coverage``` - details of read start and end points and identity to the reference genome for each sample/taxonomy ID combination
     - ```genomes``` - folder containing all downloaded genomes
 
