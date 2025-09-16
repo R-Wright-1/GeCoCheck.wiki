@@ -10,6 +10,10 @@ Before running Genome Coverage Checker, we're expecting that you've run Kraken2 
 
 **If you have used a different taxonomic classifier that gives a similar output format and you'd like to run Genome Coverage Checker on that, please get in touch! I'd love to adapt this to work with other classifiers but don't have output of my own to work on, so I'd be happy to help with this.**
 
+## Other notes
+
+By default, Genome Coverage Checker uses Bowtie2 for mapping of reads to genomes. It can also use Minimap 2 (or both Bowtie2 and Minimap2), but we have found that Minimap2 sometimes uses more threads/processors than it is given which can cause issues. We therefore removed this from the default options, so please use the Minimap2 option with caution!
+
 ## Running Genome Coverage Checker
 
 You can find examples of all of these in the example_data folder. These came from the Human Microbiome Project and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
