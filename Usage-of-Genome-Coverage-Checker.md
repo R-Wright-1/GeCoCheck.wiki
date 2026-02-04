@@ -33,9 +33,10 @@ coverage_pipeline.py \
             --genome_dir genomes \
             --bowtie2_db_dir bowtie2_db \
             --assembly_folder assembly_folder \
-            --coverage_program Both
+            --skip_duplicate_check \
+            --coverage_program Bowtie2
 ```
-Note that on a M1 MacBook Air with 16GB RAM, this took ~15 minutes to run (with no read limit set). The main output from this is in the example_data folder.
+Note that on a M1 MacBook Air with 16GB RAM, a similar command (that included both Bowtie2 and Minimap2 and didn't skip the duplicate check) took ~15 minutes to run (with no read limit set). The main output from this is in the example_data folder.
 
 Some of the files created take up quite a lot of space. If you're happy with the output, go ahead and zip up/remove the intermediates that we won't need for plotting:
 ```
