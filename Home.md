@@ -12,7 +12,7 @@ In metagenomic analyses of microbiomes, one of the first steps is often the taxo
 
 <img width="850" alt="image" src="https://github.com/user-attachments/assets/ed58f822-c148-4671-b4d1-356d9acff101" />
 
-We have developed a method - Genome Coverage Checker (GeCoCheck) - that verifies the taxa identified by Kraken2 by mapping the classified reads to representative genomes of these taxa and calculating several metrics that indicate the likelihood of a taxon being present. 
+We have developed a method - Genome Coverage Checker (GeCoCheck) - that verifies the taxa identified by a classifier like Kraken by mapping the classified reads to representative genomes of these taxa and calculating several metrics that indicate the likelihood of a taxon being present. 
 
 At the moment, I've provided some installation and usage instructions, but you can expect these to improve in the future as I finalise things!
 
@@ -27,4 +27,4 @@ GeCoCheck wraps several tools, all of which should also be cited if you use Geno
 - [KrakenTools](https://github.com/jenniferlu717/KrakenTools)
 - [matplotlib](https://matplotlib.org/stable/) (if you make the genome coverage plots)
 
-***
+
