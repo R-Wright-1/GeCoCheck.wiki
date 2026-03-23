@@ -19,32 +19,16 @@ Currently, I have developed this to work with either Kraken 2 or Kaiju. It shoul
 - Kraken2 raw outputs with `.kraken` file extension
 - Metadata file, as above
 
+See the `example_data` folder for examples.
+
 ## Kaiju files necessary
 
 - Unzipped fastq files, as above
 - Output from `kaiju2table` (i.e. tab-separated file containing five columns, `file`, `percent`, `reads`, `taxon_id`, `taxon_name`
-- Kaiju raw outputs, still in the folder that Kaiju put them in and matching the names in the kaiju2table output (e.g. see the kaiju2table output below, and these files exist inside the kaiju_out folder)
+- Kaiju raw outputs, still in the folder that Kaiju put them in and matching the names in the kaiju2table output
 - Metadata file, as above
 
-kaiju2table output:
-```
-file    percent reads   taxon_id        taxon_name
-kaiju_out/Blood10.fastq.out     2.626129        129485  36330   Plasmodium ovale
-kaiju_out/Blood10.fastq.out     1.554808        76662   1351    Enterococcus faecalis
-kaiju_out/Blood10.fastq.out     1.505666        74239   1280    Staphylococcus aureus
-kaiju_out/Blood10.fastq.out     1.372093        67653   562     Escherichia coli
-kaiju_out/Blood10.fastq.out     1.056962        52115   1747    Cutibacterium acnes
-kaiju_out/Blood10.fastq.out     0.990966        48861   1290    Staphylococcus hominis
-kaiju_out/Blood10.fastq.out     0.727633        35877   573     Klebsiella pneumoniae
-kaiju_out/Blood10.fastq.out     0.702099        34618   1254    Pediococcus acidilactici
-kaiju_out/Blood10.fastq.out     0.672306        33149   99481   Tetrasphaera japonica
-kaiju_out/Blood10.fastq.out     0.545081        26876   40214   Acinetobacter johnsonii
-kaiju_out/Blood10.fastq.out     0.525226        25897   1045774 Nocardioides lianchengensis
-kaiju_out/Blood10.fastq.out     0.508149        25055   1773    Mycobacterium tuberculosis
-kaiju_out/Blood10.fastq.out     0.480323        23683   470     Acinetobacter baumannii
-kaiju_out/Blood10.fastq.out     0.397048        19577   2931390 Nocardioides sp. W7
-kaiju_out/Blood10.fastq.out     0.382587        18864   994334  Jimgerdemannia flammicorona
-```
+See the `example_data` folder for examples.
 
 ## Other notes
 
