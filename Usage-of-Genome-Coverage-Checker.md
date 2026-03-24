@@ -83,6 +83,8 @@ rm -r hmp_coverage_checker/minimap2_mapped
 rm hmp_coverage_checker/assembl*
 ```
 
+> **NOTE:** If you get an output saying "Unable to read file magic number" this is probably not an issue. It simply means that Bowtie 2 is trying to run on an empty file and is likely from a sample that has no reads mapped to a particular taxon (empty fastq in `reads_mapped` folder). Unless you think that every sample should have reads mapped to all taxa, or you run into other issues, you're probably safe to ignore this.
+
 ### The key steps here are:
 
 1. Read in all kreports/kaiju table and combine them to get the genomes that we’ll need
