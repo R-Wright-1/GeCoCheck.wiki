@@ -1,10 +1,11 @@
 ## Installation using yaml file from stable release
 
 ```
-wget https://github.com/R-Wright-1/genome_coverage_checker/archive/refs/tags/v0.0.4.tar.gz
-tar -xvf v0.0.4.tar.gz
-cd genome_coverage_checker-0.0.4
+wget https://github.com/R-Wright-1/GeCoCheck/archive/refs/tags/v0.0.5.tar.gz
+tar -xvf v0.0.5.tar.gz
+cd GeCoCheck-0.0.5
 conda env create -f coveragechecker-env.yaml
+conda activate GeCoCheck-v0.0.5
 pip install --editable .
 ```
 
@@ -12,8 +13,8 @@ pip install --editable .
 
 First, create a new environment:
 ```
-conda create -n coverage_checker python==3.13
-conda activate coverage_checker
+conda create -n GeCoCheck-v0.0.5 python==3.13
+conda activate GeCoCheck-v0.0.5
 ```
 
 Install the necessary packages:
@@ -24,8 +25,8 @@ conda install conda-forge::pandas conda-forge::matplotlib conda-forge::biopython
 
 Get the Genome Coverage Checker code and install this:
 ```
-git clone https://github.com/R-Wright-1/genome_coverage_checker
-cd genome_coverage_checker
+git clone https://github.com/R-Wright-1/GeCoCheck
+cd GeCoCheck
 pip install --editable .
 ```
 
