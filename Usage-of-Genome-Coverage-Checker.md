@@ -36,6 +36,11 @@ By default, Genome Coverage Checker uses Bowtie 2 for mapping of reads to genome
 
 As Genome Coverage Checker runs, it will print out information to a log file `Genome Coverage Checker log time/datestamp.txt`. This will provide up to date information on where it is at in the pipeline. 
 
+> **KNOWN ISSUE**: NCBI seems to have recently placed a limit on the parallelisation of genome downloads. If you see some empty .fna.gz files in your genomes directory and don't have reads mapped to things that you would expect to be in your samples, edit line 273 to be:
+```
+  os.system('python '+dirname(abspath(__file__))+'/run_commands_multiprocessing.py --commands '+output_dir+'genome_download_commands.txt --processors 1')
+```
+
 ## Running Genome Coverage Checker
 
 You can find examples of all of these in the example_data folder. These came from the Human Microbiome Project and we subsampled them for a previous workshop to have 25,000 paired reads in each sample. You can find more information on these samples [here](https://ibdmdb.org/downloads/html/products_MGX_2017-08-12.html) and [here](https://ibdmdb.org/results), but we used a small Kraken2 database for taxonomic classification.  
