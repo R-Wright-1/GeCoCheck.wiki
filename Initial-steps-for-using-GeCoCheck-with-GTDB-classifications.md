@@ -130,3 +130,36 @@ with open('unzip_genomes.txt', 'w') as f:
 parallel -j 10 :::: unzip_genomes.txt
 mkdir bowtie2_db
 ```
+
+```{bash, eval=FALSE}
+mkdir GeCoCheck_out
+cp /bigpool/shared/GeCoCheck/gtdb_genomes/assembly_summary_* GeCoCheck_out/
+
+coverage_pipeline.py \
+            --processors 24 \
+            --sample_metadata metadata.csv \
+            --project_name MoteshareieMTS_RunNS197 \
+            --fastq_dir cat_reads \
+            --kraken_kreport_dir kraken2_kreport_gtdb \
+            --kraken_outraw_dir kraken2_outraw_gtdb \
+            --output_dir GeCoCheck_out \
+            --genome_dir /bigpool/shared/GeCoCheck/gtdb_genomes/gtdb_genomes \
+            --bowtie2_db_dir /bigpool/shared/GeCoCheck/gtdb_genomes/bowtie2_db \
+            --coverage_program Bowtie2 \
+            --read_lim 100
+
+filter_kraken_outraw.py \
+            --kraken_outraw_dir kraken2_outraw_gtdb/ \
+            --gecocheck_out_dir GeCoCheck_out/ \
+            --kraken_kreport_dir kraken2_kreport_gtdb/ \
+            --read_limit 10 \
+            --sample_metadata metadata.csv \
+            --project_name MoteshareieMTS_RunNS197 \
+            --unchecked classified \
+            --for_stratified_out \
+            --kraken_database /bigpool/shared/kraken_databases/k2_gtdb_genome_reps_20250609/
+            
+mkdir GeCoCheck_out/kraken2_outraw_unverified
+mv GeCoCheck_out/kraken2_outraw_checked/*unverified.kraken GeCoCheck_out/kraken2_outraw_unverified/
+
+```
