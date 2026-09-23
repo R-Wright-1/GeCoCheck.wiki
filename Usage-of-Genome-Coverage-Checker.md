@@ -1,5 +1,9 @@
 ## Note these directions are for v0.0.5
 
+There are a few new options for v1.0.1 that you will see and hopefully be able to figure out if you run `coverage_pipeline.py --help`, but that I haven't got round to documenting in here yet!
+
+For examples on the use of GeCoCheck, see the [metagenomics and read-based profiling tutorial on the Microbiome Helper website](https://microbiomehelper.ca/docs/tutorials/2026-3-metagenomics-read-based/).
+
 ## Prerequisites
 
 Before running GeCoCheck, we're expecting that you've run a taxonomic classifier on your samples and have four key things:
