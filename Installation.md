@@ -1,11 +1,11 @@
 ## Installation using yaml file from stable release
 
 ```
-wget https://github.com/R-Wright-1/GeCoCheck/archive/refs/tags/v0.0.5.tar.gz
-tar -xvf v0.0.5.tar.gz
-cd GeCoCheck-0.0.5
+wget https://github.com/R-Wright-1/GeCoCheck/archive/refs/tags/v1.0.1.tar.gz
+tar -xvf v1.0.1.tar.gz
+cd GeCoCheck-1.0.1
 conda env create -f coveragechecker-env.yaml
-conda activate GeCoCheck-v0.0.5
+conda activate GeCoCheck-v1.0.1
 pip install --editable .
 ```
 
@@ -13,8 +13,8 @@ pip install --editable .
 
 First, create a new environment:
 ```
-conda create -n GeCoCheck-v0.0.5 python==3.13
-conda activate GeCoCheck-v0.0.5
+conda create -n GeCoCheck-v1.0.1-github python==3.13
+conda activate GeCoCheck-v1.0.1-github
 ```
 
 Install the necessary packages:
